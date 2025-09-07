@@ -27,8 +27,11 @@ $(TARGET): $(OBJ)
 	$(CC) $(CFLAGS) -o $(BIN_DIR)/$(TARGET) $(OBJ) $(LIBS)
 
 # Compilar cada objeto
-$(OBJ_DIR)/%.o: $(SRC_DIR)/%.c | $(OBJ_DIR)
+$(OBJ_DIR)/%.o: format $(SRC_DIR)/%.c | $(OBJ_DIR)
 	$(CC) $(CFLAGS) -c $< -o $@
+
+format:
+	uncrustify -c uncrustify.cfg --replace --no-backup $(SRC_DIR)/*.c
 
 # Limpar build
 clean:
