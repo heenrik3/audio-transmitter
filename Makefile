@@ -27,7 +27,7 @@ $(TARGET): $(OBJ)
 	$(CC) $(CFLAGS) -o $(BIN_DIR)/$(TARGET) $(OBJ) $(LIBS)
 
 # Compilar cada objeto
-$(OBJ_DIR)/%.o: format $(SRC_DIR)/%.c | $(OBJ_DIR)
+$(OBJ_DIR)/%.o: $(SRC_DIR)/%.c | $(OBJ_DIR) format
 	$(CC) $(CFLAGS) -c $< -o $@
 
 format:
